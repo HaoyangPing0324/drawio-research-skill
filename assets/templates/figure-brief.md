@@ -2,7 +2,9 @@
 
 - Main message:
 - Active content sources and exact sections:
-- Visual references:
+- Visual references, reusable features and exclusions:
+- Panel questions and shared anchors (if applicable):
+- Critical labels, expected counts and intentional alignments:
 - Intended audience:
 - Required concepts / relationships / outputs:
 - Scientific qualifiers that must remain explicit:

@@ -57,6 +57,27 @@ The report states counts. Zero detected labels is a failure, not success. It als
 
 Custom padded-frame checks should use source-to-render calibration, not a hard-coded scale such as dividing coordinates by 3. Export scale, crop border, and font substitution can change. When source labels repeat, match them by stable element IDs or calibrated position, not the first identical string.
 
+#### Optional label and panel checks
+
+Before export, derive `expect.json` from approved wording and layout intent. For example, two side-by-side headings should share a top edge and a repeated state should occur twice.
+
+```json
+{
+  "counts": {"Shared": 2, "Old heading": 0},
+  "align": [
+    {"edge": "top", "labels": ["Baseline", "Proposed"], "tolerancePx": 2}
+  ]
+}
+```
+
+```bash
+node scripts/review_svg.mjs figure.drawio.svg --expect expect.json --report render-audit.json
+```
+
+Use either section or both. Counts match whole detected labels, case-sensitive with whitespace collapsed. Unlisted text is unrestricted. Each alignment anchor must match exactly once. Compare `top`, `left`, `centerX` or `centerY` of browser label boxes. Set the maximum spread in rendered CSS pixels for the export scale. Missing or ambiguous anchors, excess spread and count mismatches fail the check. For repeated headings use counts and inspect their locations manually.
+
+The [worked example](../examples/deepseek-v4.1-flash/expect.json) tests stacked heading centers and selected label counts. This checks neither panel borders nor the visibility of every glyph. A clipped label can retain its text in the document. Inspect the export for clipping, occlusion, placement and any labels split across elements.
+
 ### 3. Visual inspection and rejection
 
 Open the actual PNG or a PDF raster. Inspect the whole composition, then the most crowded areas. Review at high zoom for line joins and at intended publication size for comprehension. Specifically inspect:

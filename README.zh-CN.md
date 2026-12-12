@@ -163,6 +163,8 @@ node scripts/review_svg.mjs figure.drawio.svg --report render-audit.json
 node scripts/export_pdf.mjs figure.drawio.svg --width-mm 88 --output figure.pdf
 ```
 
+多面板图可用 `--expect expect.json` [指定关键标签的出现次数和标题对齐方式](references/export-and-review.md#optional-label-and-panel-checks)。即使标签总数没变，也能发现指定文字的遗漏或重复。
+
 完整命令、配对检查和能力边界见[导出与审校](references/export-and-review.md)。浏览器工具会加载 SVG 内容和其中的引用；不可信文件应在适当隔离的环境中处理。
 
 ## 仓库结构

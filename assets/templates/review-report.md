@@ -8,6 +8,8 @@
 - Required-content review:
 - Structural audit results and skipped coverage:
 - Rendered label count and geometry findings:
+- Expected label counts and alignment results (when specified):
+- Claim and conditions inferred from the export alone, compared with the brief:
 - Full-image visual review:
 - Dense-region crop review:
 - Publication-scale review:

@@ -42,6 +42,8 @@ Read the active source and existing figure. Inspect supplied PDF/image reference
 
 Write the figure's one-sentence message. Select a topology that expresses it: pipeline, challenge-to-method strips, architecture with limited feedback, or structured comparison. Place meaningful object groups before arrows. Separate required scientific content from optional explanatory details. Do not mechanically preserve an unsuitable inherited layout when the user allows redesign.
 
+For reference-led redraws or multi-panel work, use [reference selection and panel planning](references/research-patterns.md#reference-selection-and-panel-planning). Give each panel a distinct question and decide which boundaries, labels, or centers should align. Record critical label counts from the brief before rendering.
+
 ### 3. Build in native primitives
 
 Use an XML-aware generator or a capable Draw.io editing tool. Prefer explicit placement for compact publication compositions; automatic layout can supply an initial topology but does not replace manual composition. Use semantic IDs and reusable style tokens. Copy embedded assets file-to-file, without emitting large payloads through model output. See [Draw.io engineering](references/drawio-engineering.md) for model invariants and portable tooling.
@@ -53,6 +55,8 @@ Shorten repeated wording, resize containers to their contents, move connected gr
 ### 5. Export, inspect, and revise
 
 Run structural checks, render PNG/SVG, inspect the whole image and dense crops, and review at the intended physical size. Check text/text overlaps, text/frame contact, text/icon separation, arrow visibility, unused bands, content accuracy, and exported text completeness. The bundled scripts cover a documented subset; manual visual and semantic review remain mandatory. Read [export and review](references/export-and-review.md) for commands and limitations.
+
+For multi-panel or label-sensitive work, use the optional `--expect` check in the export guide. Read the export alone and reconstruct the main claim and branch conditions. Compare that reading with the brief, then repair any misleading visual cue.
 
 Reject a draft with a factual mismatch, missing label, clipped text, touching frame, ambiguous edge, stale preview, or unreadable publication-scale content. Fix the cause, not the audit threshold. Repeat until material defects are resolved or explain a concrete remaining blocker.
 

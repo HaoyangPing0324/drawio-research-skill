@@ -15,6 +15,14 @@ The instructions and portable helper scripts in this repository were written for
 
 These commit identifiers identify the provenance records inspected, not a claim that the locally modified files are byte-identical to upstream. The records were collected on 2026-11-14. A future contributor copying actual upstream material must verify the applicable license for that material and preserve required notices; acknowledgment alone is not permission.
 
+## Scientific illustration references
+
+The following public descriptions informed the workflow. All instructions, checks and fixtures here were independently written. No external skill, prompt, artwork, dataset or implementation is bundled or invoked.
+
+- [Nature Figure](https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-figure/SKILL.md) informed panel roles and rendered alignment checks. The local check compares selected label boxes in SVG.
+- [PaperBanana](https://github.com/dwzhu-pku/PaperBanana) informed reference selection and the separate reading of a rendered draft against its intended message.
+- [SCI AI Skill](https://github.com/Kai-Su2002/sci-ai-skill) illustrates component decomposition and visual comparison. This project uses native Draw.io groups and its own review procedure.
+
 ## Defaults deliberately not inherited
 
 - Always choosing Mermaid or auto-layout is unsuitable for precise compact research compositions.

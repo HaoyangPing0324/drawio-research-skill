@@ -3,9 +3,57 @@ import fs from 'node:fs';
 import {chromium,svgBody,option} from './browser.mjs';
 const args=process.argv.slice(2);
 if (!args[0] || args.includes('--help')) {
-  console.log('Usage: node scripts/review_svg.mjs INPUT.svg [--report REPORT.json]');
+  console.log('Usage: node scripts/review_svg.mjs INPUT.svg [--expect EXPECT.json] [--report REPORT.json]');
   process.exit(args.includes('--help')?0:2);
 }
+const expectPath=option(args,'--expect',null);
+const normalize=text=>text.trim().replace(/\s+/gu,' ');
+function readExpectations(path){
+  const spec=JSON.parse(fs.readFileSync(path,'utf8'));
+  const validLabel=value=>typeof value==='string' && normalize(value).length>0;
+  const {counts={},align=[]}=spec ?? {};
+  if(!spec || Object.keys(spec).some(k=>!['counts','align'].includes(k)) ||
+     !counts || typeof counts!=='object' || Array.isArray(counts) || !Array.isArray(align) ||
+     !Object.entries(counts).every(([key,n])=>validLabel(key)&&Number.isSafeInteger(n)&&n>=0) ||
+     (!Object.keys(counts).length && !align.length))
+    throw new Error('Expected label counts or alignment groups in '+path);
+  for(const group of align){
+    if(!group || Object.keys(group).some(k=>!['edge','labels','tolerancePx'].includes(k)) ||
+       !['top','left','centerX','centerY'].includes(group.edge) ||
+       !Number.isFinite(group.tolerancePx) || group.tolerancePx<0 ||
+       !Array.isArray(group.labels) || group.labels.length<2 || !group.labels.every(validLabel) ||
+       new Set(group.labels.map(normalize)).size!==group.labels.length)
+      throw new Error('Invalid alignment group in '+path);
+  }
+  return {counts,align};
+}
+function checkExpectations(labels,{counts,align}){
+  const byText=new Map();
+  for(const label of labels){
+    const key=normalize(label.text);
+    if(!byText.has(key)) byText.set(key,[]);
+    byText.get(key).push(label);
+  }
+  const matches=text=>byText.get(normalize(text)) || [];
+  const countErrors=[];
+  for(const [text,expected] of Object.entries(counts)){
+    const actual=matches(text).length;
+    if(actual!==expected) countErrors.push({text,expected,actual});
+  }
+  const alignment=align.map(({labels,edge,tolerancePx})=>{
+    const ambiguous=labels.filter(text=>matches(text).length!==1);
+    if(ambiguous.length) return {edge,missingOrRepeated:ambiguous,pass:false};
+    const positions=labels.map(text=>{
+      const [b]=matches(text);
+      return {top:b.y,left:b.x,centerX:b.x+b.w/2,centerY:b.y+b.h/2}[edge];
+    });
+    const spreadPx=Math.max(...positions)-Math.min(...positions);
+    return {labels,edge,positions,spreadPx,tolerancePx,pass:spreadPx<=tolerancePx};
+  });
+  return {countsChecked:Object.keys(counts).length,countErrors,alignment,
+          pass:!countErrors.length && alignment.every(group=>group.pass)};
+}
+const expectations=expectPath ? readExpectations(expectPath) : null;
 const browser=await (await chromium()).launch({headless:true});
 try {
   const page=await browser.newPage({viewport:{width:2400,height:1800}});
@@ -41,8 +89,13 @@ try {
         if(horizontal||vertical)ruleContacts.push({text:a.text,rectangle:index});
       }
     }
-    return {labels:labels.length,images:images.length,rectanglesChecked:rects.length-skipped.length,textOverlaps,iconOverlaps,ruleContacts,imageFailures,skipped,scope:'Browser text bounds and axis-aligned rect borders only. Paths, padding, arrow visibility, semantics, and physical readability require visual review.'};
+    return {boxes:labels,labels:labels.length,images:images.length,rectanglesChecked:rects.length-skipped.length,textOverlaps,iconOverlaps,ruleContacts,imageFailures,skipped,scope:'Browser text bounds and axis-aligned rect borders only. Paths, padding, arrow visibility, semantics, and physical readability require visual review.'};
   });
+  if(expectations){
+    result.expectations=checkExpectations(result.boxes,expectations);
+    if(!result.expectations.pass) process.exitCode=1;
+  }
+  delete result.boxes;
   const report=option(args,'--report',null);
   if(report) fs.writeFileSync(report,JSON.stringify(result,null,2)+'\n');
   console.log(JSON.stringify(result,null,2));

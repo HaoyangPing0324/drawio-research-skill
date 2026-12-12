@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "DeepSeek-V4.1-Flash": 1,
+    "Replay 128 tokens · approximate": 1,
+    "Shared": 3,
+    "New": 3
+  },
+  "align": [
+    {
+      "edge": "centerX",
+      "labels": ["A · Causal encoder–decoder", "B · Cross-layer reuse + cache compression", "C · Training, evidence & boundaries"],
+      "tolerancePx": 2
+    }
+  ]
+}

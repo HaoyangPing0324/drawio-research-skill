@@ -166,6 +166,8 @@ node scripts/review_svg.mjs figure.drawio.svg --report render-audit.json
 node scripts/export_pdf.mjs figure.drawio.svg --width-mm 88 --output figure.pdf
 ```
 
+For multi-panel figures, [specify critical label counts and heading alignments](references/export-and-review.md#optional-label-and-panel-checks) with `--expect expect.json`. The check flags missing or duplicated labels even when the total stays unchanged.
+
 See [Export and review](references/export-and-review.md) for rendering alternatives, artifact pairing, and limitations. Review untrusted SVGs in an appropriately isolated environment: browser-based tools load their content and may resolve embedded references.
 
 ## Repository layout
