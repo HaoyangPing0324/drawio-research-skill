@@ -147,6 +147,9 @@ skill 本身可以指导手工或 agent 绘图；以下工具用于辅助检查�
 
 | 工具 | 环境要求 | 检查范围 |
 |---|---|---|
+| [`reference_gallery.py`](references/figure-production.md#select-a-reference) | Python 3 标准库 | 离线筛选本地参考图，保存选择和来源 |
+| [`plan_panels.py`](references/figure-production.md#plan-a-native-layout) | Python 3 标准库 | 生成均衡网格或主次面板的可编辑 Draw.io 骨架 |
+| [`review_pdf.py`](references/figure-production.md#check-the-actual-pdf) | Python 3、PyMuPDF | 实测页面尺寸、字号、字体嵌入及位图有效分辨率 |
 | `audit_drawio.py` | Python 3 标准库 | ID、引用、父级循环、几何及显式主流程路径 |
 | `review_svg.mjs` | Node.js、Playwright 与 Chromium | 导出文字重叠、文字与图标重叠、文字碰矩形框线 |
 | `export_pdf.mjs` | Node.js、Playwright 与 Chromium | 根据指定物理宽度将已渲染 SVG 导出为 PDF |
@@ -210,10 +213,13 @@ drawio-research-skill/
 
 这只是推荐引用格式，不是额外的许可证限制。
 
-我们参考了 [JGraph 的 Draw.io skill](https://github.com/jgraph/drawio-mcp) 和 [draw-io-cli 的 diagram skill](https://github.com/BRBussy/draw-io-cli)。参考了哪些经验、哪些默认规则不适用，以及为何没有直接搬运许可证不明确的内容，均见 [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md)。本项目不代表这些上游项目。
-
-README 的入口导航和文档组织参考了 [Excalidraw](https://github.com/excalidraw/excalidraw) 与 [Mermaid](https://github.com/mermaid-js/mermaid)，没有复制其文案、品牌或图像。
-
 ## 参与贡献
 
 参阅 [CONTRIBUTING.md](CONTRIBUTING.md)。优先提交具体失败案例和针对性的改进，避免不断堆积不适用的通用规则。skill、规范和代码保持英文，中英文 README 保持同步。
+
+## 借鉴与直接使用
+
+- [AgentFigureGallery](https://github.com/Dsadd4/AgentFigureGallery) 提供了偏好键函数和参考图筛选方法。
+- [academic-figure-skill](https://github.com/TingxiYu/academic-figure-skill) 提供了网格布局函数、主面板比例、配色与字体参数，并启发了投稿前检查。
+- 绘图与审校流程参考了 [drawio-mcp](https://github.com/jgraph/drawio-mcp)、[draw-io-cli](https://github.com/BRBussy/draw-io-cli)、[Nature Skills](https://github.com/Yuan1z0825/nature-skills)、[PaperBanana](https://github.com/dwzhu-pku/PaperBanana) 和 [SCI AI Skill](https://github.com/Kai-Su2002/sci-ai-skill)。
+- README 结构参考了 [Excalidraw](https://github.com/excalidraw/excalidraw) 和 [Mermaid](https://github.com/mermaid-js/mermaid)。详见[来源与许可](ACKNOWLEDGMENTS.md)。

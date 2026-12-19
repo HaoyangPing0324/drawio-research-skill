@@ -148,6 +148,9 @@ The skill can guide manual or agent-driven work without installing these helpers
 
 | Tool | Requirements | Coverage |
 |---|---|---|
+| [`reference_gallery.py`](references/figure-production.md#select-a-reference) | Python 3, standard library | Browse local previews offline and save choices with provenance |
+| [`plan_panels.py`](references/figure-production.md#plan-a-native-layout) | Python 3, standard library | Create editable balanced or lead-panel Draw.io frames |
+| [`review_pdf.py`](references/figure-production.md#check-the-actual-pdf) | Python 3, PyMuPDF | Measure page size, type, font embedding and effective raster resolution |
 | `audit_drawio.py` | Python 3, standard library | IDs, references, parent cycles, geometry, explicit workflow routes |
 | `review_svg.mjs` | Node.js, Playwright + Chromium | Rendered text overlap, text/image overlap, axis-aligned rectangle border contact |
 | `export_pdf.mjs` | Node.js, Playwright + Chromium | Physical-width PDF export from a rendered SVG |
@@ -213,10 +216,13 @@ A visible acknowledgment is appreciated:
 
 Add the original repository URL when sharing this statement. This is a recommended credit format, not an additional license restriction.
 
-The workflow was informed by [JGraph's Draw.io skill](https://github.com/jgraph/drawio-mcp) and the [draw-io-cli diagram skill](https://github.com/BRBussy/draw-io-cli). Their useful ideas, local provenance, intentionally rejected defaults, and reuse boundaries are documented in [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md). This repository does not claim affiliation with either project.
-
-The README's presentation draws on the clear entrypoints and documentation structure of [Excalidraw](https://github.com/excalidraw/excalidraw) and [Mermaid](https://github.com/mermaid-js/mermaid); their wording, branding, and artwork are not copied.
-
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Prefer a concrete failure case and a narrowly justified improvement over additional universal rules. Keep skill instructions, references, and code comments in English. The Chinese README is an explicitly maintained translation.
+
+## Credits and reuse
+
+- [AgentFigureGallery](https://github.com/Dsadd4/AgentFigureGallery) supplied the preference key function and informed reference filtering.
+- [academic-figure-skill](https://github.com/TingxiYu/academic-figure-skill) supplied the grid function, lead panel ratio, palette and type settings, and informed publication checks.
+- The workflow draws on [drawio-mcp](https://github.com/jgraph/drawio-mcp), [draw-io-cli](https://github.com/BRBussy/draw-io-cli), [Nature Skills](https://github.com/Yuan1z0825/nature-skills), [PaperBanana](https://github.com/dwzhu-pku/PaperBanana) and [SCI AI Skill](https://github.com/Kai-Su2002/sci-ai-skill).
+- [Excalidraw](https://github.com/excalidraw/excalidraw) and [Mermaid](https://github.com/mermaid-js/mermaid) inspired the README structure. See [credits and licenses](ACKNOWLEDGMENTS.md).

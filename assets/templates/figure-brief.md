@@ -3,6 +3,8 @@
 - Main message:
 - Active content sources and exact sections:
 - Visual references, reusable features and exclusions:
+- Selected reference IDs and sources, selector, fixed / scaled / conditional features:
+- Most likely misreading and preventive cue:
 - Panel questions and shared anchors (if applicable):
 - Critical labels, expected counts and intentional alignments:
 - Intended audience:

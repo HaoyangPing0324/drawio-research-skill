@@ -1,0 +1,13 @@
+{
+  "name": "academic-sans",
+  "source": "Adapted from TingxiYu/academic-figure-skill references/color-palettes.md and typography.md (Apache-2.0). Converted to Draw.io roles and physical sizes.",
+  "font": {"family": "Arial", "fallbacks": ["Helvetica", "Liberation Sans"], "heading_pt": 9, "body_pt": 8, "support_pt": 7},
+  "background": "#FFFFFF",
+  "ink": "#222222",
+  "grey": "#999999",
+  "accent": "#B2182B",
+  "categorical": ["#2166AC", "#B2182B", "#1B7837", "#F1A340", "#762A83", "#666666"],
+  "extended": ["#2166AC", "#B2182B", "#1B7837", "#F1A340", "#762A83", "#666666", "#4393C3", "#D6604D", "#5AAE61", "#B35806", "#9970AB", "#999999"],
+  "diverging": ["#2166AC", "#F7F7F7", "#B2182B"],
+  "sequential": ["#F7FBFF", "#6BAED6", "#08306B"]
+}

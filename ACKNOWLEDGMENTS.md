@@ -4,7 +4,7 @@
 
 This skill was developed from iterative research-figure editing: understanding an active manuscript, matching paper visuals, replacing text-heavy tool lists with meaningful schematic objects, separating symbols from labels, reducing width and height, rejecting arbitrary filler, and fixing actual text/frame/arrow defects after export.
 
-The instructions and portable helper scripts in this repository were written for this project. The original project manuscript, supplied style PDFs, unpublished project figures, and local renderer checkout are not distributed. The separately requested DeepSeek report overview is original artwork with its own source mapping and run provenance. Domain-specific examples are presented as conditional patterns, not general claims about every project.
+The project includes the adaptations credited below. The original project manuscript, supplied style PDFs, unpublished project figures, and local renderer checkout are not distributed. The separately requested DeepSeek report overview is original artwork with its own source mapping and run provenance. Domain-specific examples are presented as conditional patterns, not general claims about every project.
 
 ## Referenced diagram skills
 
@@ -17,7 +17,7 @@ These commit identifiers identify the provenance records inspected, not a claim 
 
 ## Scientific illustration references
 
-The following public descriptions informed the workflow. All instructions, checks and fixtures here were independently written. No external skill, prompt, artwork, dataset or implementation is bundled or invoked.
+The following public descriptions informed the workflow. These three projects informed the design only.
 
 - [Nature Figure](https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-figure/SKILL.md) informed panel roles and rendered alignment checks. The local check compares selected label boxes in SVG.
 - [PaperBanana](https://github.com/dwzhu-pku/PaperBanana) informed reference selection and the separate reading of a rendered draft against its intended message.
@@ -49,3 +49,8 @@ The explicitly requested [DeepSeek-V4.1-Flash overview](examples/deepseek-v4.1-f
 ## Asset policy
 
 No external paper images or official software logos are included. Future additions must record the source, author where known, applicable license or permission, retrieval date, and modifications. Trademarks remain with their respective owners. This project's Apache license cannot relicense third-party assets.
+
+## Reused material
+
+- [Dsadd4/AgentFigureGallery](https://github.com/Dsadd4/AgentFigureGallery/blob/0b55f26fd575a00b5ebacb619d953b0a008e0126/agentfiguregallery/server.py) supplied `global_preference_key` and the basis for candidate filtering in [the offline picker](scripts/reference_gallery.py). [MIT notice](third_party/AgentFigureGallery/LICENSE). No third-party previews or source repositories are bundled.
+- [TingxiYu/academic-figure-skill](https://github.com/TingxiYu/academic-figure-skill/tree/1df9940dd01ac939f072b12fe28d6353b79b90f9) supplied the grid function and lead ratio from `scripts/compose.py` for [native panel planning](scripts/plan_panels.py), plus palette values and typography adapted in [academic sans](assets/presets/academic-sans.json). Its [Apache 2.0 license](LICENSE) matches the project license. Review guidance informed the new PDF checks.

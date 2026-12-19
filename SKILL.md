@@ -23,6 +23,7 @@ Produce an editable research figure that communicates its main relationship at a
 | Task | Reference |
 |---|---|
 | Establish content, sources, and scope | [Content and semantics](references/content-and-semantics.md) |
+| Choose local references, plan panel frames or audit a PDF | [Figure production](references/figure-production.md) |
 | Match a paper's colors, linework, and typography | [Academic style](references/academic-style.md) |
 | Reduce width/height or increase density | [Layout and compaction](references/layout-and-compaction.md) |
 | Route arrows or repair tiny/ambiguous connections | [Connectors](references/connectors.md) |
@@ -38,11 +39,15 @@ Produce an editable research figure that communicates its main relationship at a
 
 Read the active source and existing figure. Inspect supplied PDF/image references visually; inspect editable reference models for exact styles when available. Record the message, evidence, required objects/relations, target dimensions, language, style tokens, and protected files. Use [the brief template](assets/templates/figure-brief.md). Resolve routine choices yourself; ask only when missing information affects factual correctness or a material constraint.
 
+When several references compete, use the [offline picker](references/figure-production.md#select-a-reference). Carry the chosen ID, reusable details and likely misreading into the brief. Keep selection optional.
+
 ### 2. Design the reading order
 
 Write the figure's one-sentence message. Select a topology that expresses it: pipeline, challenge-to-method strips, architecture with limited feedback, or structured comparison. Place meaningful object groups before arrows. Separate required scientific content from optional explanatory details. Do not mechanically preserve an unsuitable inherited layout when the user allows redesign.
 
 For reference-led redraws or multi-panel work, use [reference selection and panel planning](references/research-patterns.md#reference-selection-and-panel-planning). Give each panel a distinct question and decide which boundaries, labels, or centers should align. Record critical label counts from the brief before rendering.
+
+Temporarily hide each panel to test its contribution. Use [native panel planning](references/figure-production.md#plan-a-native-layout) for a balanced grid or a lead panel with supporting details. Respect approved layouts.
 
 ### 3. Build in native primitives
 
@@ -57,6 +62,8 @@ Shorten repeated wording, resize containers to their contents, move connected gr
 Run structural checks, render PNG/SVG, inspect the whole image and dense crops, and review at the intended physical size. Check text/text overlaps, text/frame contact, text/icon separation, arrow visibility, unused bands, content accuracy, and exported text completeness. The bundled scripts cover a documented subset; manual visual and semantic review remain mandatory. Read [export and review](references/export-and-review.md) for commands and limitations.
 
 For multi-panel or label-sensitive work, use the optional `--expect` check in the export guide. Read the export alone and reconstruct the main claim and branch conditions. Compare that reading with the brief, then repair any misleading visual cue.
+
+For PDF deliverables, [check the exported page](references/figure-production.md#check-the-actual-pdf) against the brief. Separate required corrections from optional polish in the review.
 
 Reject a draft with a factual mismatch, missing label, clipped text, touching frame, ambiguous edge, stale preview, or unreadable publication-scale content. Fix the cause, not the audit threshold. Repeat until material defects are resolved or explain a concrete remaining blocker.
 

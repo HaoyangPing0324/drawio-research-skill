@@ -23,6 +23,12 @@
 | Rejected defect | Cause | Correction | Fresh verification |
 |---|---|---|---|
 
+## Publication checks
+
+- Panel removal test and grayscale findings:
+- PDF page, smallest text span, font files and raster resolution, when applicable:
+- Outstanding blockers and optional suggestions:
+
 ## Delivery decision
 
 State whether all material defects are resolved. Do not convert missing checks into passes.

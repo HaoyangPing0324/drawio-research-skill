@@ -8,6 +8,8 @@ Record a small token set: page background; primary ink; fill colors and roles; a
 
 Use a white publication background unless the venue or user asks otherwise. For the circuit preset, use straight charcoal frames, muted fills, minimal nesting, and distinct but restrained accents. Avoid generic presentation-card styling: large corner radii, deep shadows, gradients, oversized padding, saturated rainbow panels, and decorative badges. Such effects are not intrinsically forbidden; they are inappropriate when they conflict with the supplied paper style.
 
+For sans-serif figures, use the [academic sans preset](../assets/presets/academic-sans.json) and [transfer guide](figure-production.md#translate-the-design). Its sizes are physical points. The circuit preset below uses model units.
+
 ## Circuit / architecture preset
 
 The machine-readable starting values are in `assets/presets/circuit-academic.json`.

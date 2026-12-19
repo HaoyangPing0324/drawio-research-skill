@@ -9,3 +9,8 @@ BRBussy's draw-io-cli diagram skill. See ACKNOWLEDGMENTS.md for provenance
 and the distinction between inspiration and redistributed material.
 
 This notice is informational and does not modify the Apache License 2.0.
+
+Panel planning and academic sans settings include material adapted from
+TingxiYu/academic-figure-skill (Apache-2.0). The offline reference picker
+includes code from AgentFigureGallery, Copyright (c) 2026 AgentFigureGallery
+contributors, under the MIT terms in third_party/AgentFigureGallery/LICENSE.

@@ -97,7 +97,7 @@ Reject material failures and rerender after repair. A fixed number of passes doe
 
 ### 4. Publication and delivery review
 
-Check physical PDF dimensions with a PDF inspector and compare them with the brief. Ensure no extra blank pages. The bundled browser exporter preserves common SVG `foreignObject` text better than converters that ignore HTML; still inspect the final PDF because unsupported fonts and platform differences remain possible. It accepts arbitrary positive width, computes height from the SVG viewBox, and uses a white page.
+Use the optional [PDF checker](figure-production.md#check-the-actual-pdf) to record measurements. Check physical PDF dimensions with a PDF inspector and compare them with the brief. Ensure no extra blank pages. The bundled browser exporter preserves common SVG `foreignObject` text better than converters that ignore HTML; still inspect the final PDF because unsupported fonts and platform differences remain possible. It accepts arbitrary positive width, computes height from the SVG viewBox, and uses a white page.
 
 Do not claim font embedding, all-vector output, or embedded Draw.io XML unless checked. A PDF with raster logos can still be useful, but its limitations should be accurately described. Crop marks, captions, and manuscript figure numbering are included only when requested.
 
